@@ -1,39 +1,56 @@
+// Binary search + sorting
 class Solution {
+
     public int[] kWeakestRows(int[][] mat, int k) {
 
         int m = mat.length;
-        int n = mat[0].length;
-        int[] soldiers = new int[m];
+
+        int[][] soldiers = new int[m][2];
         int[] ans = new int[k];
 
-        // Count soldiers in each row
+        // Count soldiers using Binary Search
         for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                soldiers[i] += mat[i][j];
-            }
+
+            int count = countSoldiers(mat[i]);
+
+            soldiers[i][0] = count;
+            soldiers[i][1] = i;
         }
 
-        // Find k weakest rows
-        for (int i = 0; i < k; i++) {
+        // Sort by soldier count, then row index
+        Arrays.sort(soldiers, (a, b) -> {
 
-            int minIndex = -1;
-            int minSoldiers = Integer.MAX_VALUE;
-
-            for (int j = 0; j < m; j++) {
-
-                if (soldiers[j] < minSoldiers) {
-                    minSoldiers = soldiers[j];
-                    minIndex = j;
-                }
+            if (a[0] == b[0]) {
+                return Integer.compare(a[1], b[1]);
             }
 
-            // Store the weakest row index
-            ans[i] = minIndex;
+            return Integer.compare(a[0], b[0]);
+        });
 
-            // Prevent selecting this row again
-            soldiers[minIndex] = Integer.MAX_VALUE;
+        // Extract k weakest row indices
+        for (int i = 0; i < k; i++) {
+            ans[i] = soldiers[i][1];
         }
 
         return ans;
+    }
+
+    private int countSoldiers(int[] row) {
+
+        int low = 0;
+        int high = row.length - 1;
+
+        while (low <= high) {
+
+            int mid = low + (high - low) / 2;
+
+            if (row[mid] == 1) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+
+        return low;
     }
 }
