@@ -1,44 +1,48 @@
-// At every interval, prioritize the available task having the maximum remaining frequency.
-// Greedy + Frequency & Cooldown Arrays
 class Solution {
     public int leastInterval(char[] tasks, int n) {
 
         int[] freq = new int[26];
-        int[] nextAvailable = new int[26];
 
         // Count task frequencies
         for (char task : tasks) {
             freq[task - 'A']++;
         }
 
-        int remaining = tasks.length;
+        // Max Heap for available tasks
+        PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
+
+        for (int count : freq) {
+            if (count > 0) {
+                maxHeap.offer(count);
+            }
+        }
+
+        Queue<int[]> cooldown = new ArrayDeque<>(); // [remaining frequency, ready time]
         int time = 0;
 
-        while (remaining > 0) {
+        while (!maxHeap.isEmpty() || !cooldown.isEmpty()) {
 
-            // Start the next CPU interval
             time++;
 
-            int selectedTask = -1;
-            int maxFreq = 0;
+            // Release tasks whose cooldown has finished
+            while (!cooldown.isEmpty() && cooldown.peek()[1] <= time) {
+                int[] task = cooldown.poll();
+                maxHeap.offer(task[0]);
+            }
 
-            // Find the most frequent available task
-            for (int i = 0; i < 26; i++) {
+            // Execute the most frequent available task
+            if (!maxHeap.isEmpty()) {
 
-                if (freq[i] > 0 && nextAvailable[i] <= time && freq[i] > maxFreq) {
-                    maxFreq = freq[i];
-                    selectedTask = i;
+                int count = maxHeap.poll();
+                count--;
+
+                // Put unfinished task into cooldown
+                if (count > 0) {
+                    cooldown.offer(
+                        new int[]{count, time + n + 1}
+                    );
                 }
             }
-
-            // Execute the selected task
-            if (selectedTask != -1) {
-                freq[selectedTask]--;
-                nextAvailable[selectedTask] = time + n + 1;
-                remaining--;
-            }
-
-            // Otherwise, CPU remains idle
         }
 
         return time;
