@@ -1,26 +1,27 @@
 // - from is inclusive.
 // - to is exclusive.
 // because from and to are 0 <= from < to <= 1000, so our droping and pick up points are fixed in a range
-// we are calculating occupancy of passengers in vehicle at each location by iterating thorugh all locations 
 class Solution {
     public boolean carPooling(int[][] trips, int capacity) {
 
-        for (int location = 0; location <= 1000; location++) {
+        int[] passengers = new int[1001];
 
-            int passengers = 0;
+        for (int[] trip : trips) {
 
-            for (int[] trip : trips) {
+            int numPassengers = trip[0];
+            int from = trip[1];
+            int to = trip[2];
 
-                int numPassengers = trip[0];
-                int from = trip[1];
-                int to = trip[2];
-
-                if (from <= location && location < to) {
-                    passengers += numPassengers;
-                }
+            // Update occupancy at affected locations
+            for (int i = from; i < to; i++) {
+                passengers[i] += numPassengers;
             }
+        }
 
-            if (passengers > capacity) {
+        // Check whether capacity is exceeded
+        for (int count : passengers) {
+
+            if (count > capacity) {
                 return false;
             }
         }
