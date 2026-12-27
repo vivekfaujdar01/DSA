@@ -1,18 +1,29 @@
+// Difference Array + Prefix Sum
 class Solution {
     public int[] corpFlightBookings(int[][] bookings, int n) {
-        int[] ans = new int[n];
-        int k = bookings.length;
 
-        for(int[] i : bookings){
-            int l = i[0];
-            int r = i[1];
-            
-            ans[l-1] += i[2];
-            if(r < n) ans[r] -= i[2];
+        int[] diff = new int[n + 1];
+        int[] answer = new int[n];
+
+        // Perform boundary updates
+        for (int[] booking : bookings) {
+
+            int first = booking[0];
+            int last = booking[1];
+            int seats = booking[2];
+
+            diff[first - 1] += seats;
+            diff[last] -= seats;
         }
-        for(int i = 1 ; i < n ; i++){
-            ans[i] = ans[i-1] + ans[i];
+
+        // Calculate prefix sum
+        int sum = 0;
+
+        for (int i = 0; i < n; i++) {
+            sum += diff[i];
+            answer[i] = sum;
         }
-        return ans;
+
+        return answer;
     }
 }
