@@ -1,29 +1,22 @@
+// Pattern: (Binary Search — Upper Bound) -> letters[i] > target
 class Solution {
     public char nextGreatestLetter(char[] letters, char target) {
-        int left = 0;
-        int right = letters.length - 1;
-        
-        char ans = letters[0];
-        while (left <= right) {
-            int mid = left + (right - left) / 2;
+
+        int low = 0;
+        int high = letters.length - 1;
+        int ans = 0;
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+
             if (letters[mid] > target) {
-                ans = letters[mid];
-                right = mid - 1;
+                ans = mid;
+                high = mid - 1;
             } else {
-                left = mid + 1;
+                low = mid + 1;
             }
         }
-        return ans;
+
+        return letters[ans];
     }
 }
-
-// class Solution {
-//     public char nextGreatestLetter(char[] letters, char target) {
-//         for (char letter : letters) {
-//             if (letter > target) {
-//                 return letter;
-//             }
-//         }
-//         return letters[0];
-//     }
-// }
