@@ -1332,4 +1332,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0319-bulb-switcher](https://github.com/vivekfaujdar01/DSA/tree/master/0319-bulb-switcher) |
+## Newton's Method
+|  |
+| ------- |
+| [0069-sqrtx](https://github.com/vivekfaujdar01/DSA/tree/master/0069-sqrtx) |
 <!---LeetCode Topics End-->
