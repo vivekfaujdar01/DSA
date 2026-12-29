@@ -1,20 +1,25 @@
 class Solution {
     public int mySqrt(int x) {
-        
-        int start = 1;
-        int end = x;
+        if (x < 2) return x;
+
+        int low = 1;
+        int high = x / 2;
         int ans = 0;
 
-        while (start <= end) {
-            int mid = start + (end - start) / 2;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
 
-            if ((long) mid * mid == x) {
+            long square = (long) mid * mid;
+
+            if (square == x) {
                 return mid;
-            } else if ((long) mid * mid < x) {
-                ans = mid;        
-                start = mid + 1;  
-            } else {
-                end = mid - 1;
+            }
+            else if (square < x) {
+                ans = mid;
+                low = mid + 1;
+            }
+            else {
+                high = mid - 1;
             }
         }
 
